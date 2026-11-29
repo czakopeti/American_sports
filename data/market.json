@@ -1898,10 +1898,11 @@
 "close": true
 },
 "2026-11-28|BKN|CHA": {
-"at": "2026-11-28T22:29:45Z",
-"ba": 3.21,
-"bh": 1.37,
-"book": "DraftKings"
+"at": "2026-11-29T12:21:12Z",
+"ba": 3.11,
+"bh": 1.38,
+"book": "Draft Kings",
+"close": true
 },
 "2026-11-28|BKN|TOR": {
 "at": "2026-11-28T12:21:09Z",
@@ -1967,10 +1968,11 @@
 "close": true
 },
 "2026-11-28|ORL|WSH": {
-"at": "2026-11-28T16:10:02Z",
-"ba": 1.578,
-"bh": 2.45,
-"book": "Draft Kings"
+"at": "2026-11-29T12:21:12Z",
+"ba": 1.45,
+"bh": 2.84,
+"book": "Draft Kings",
+"close": true
 },
 "2026-11-28|PHI|IND": {
 "at": "2026-11-28T12:21:09Z",
@@ -1979,35 +1981,86 @@
 "book": "Draft Kings",
 "close": true
 },
+"2026-11-29|ATL|NY": {
+"at": "2026-11-29T12:21:12Z",
+"ba": 2.96,
+"bh": 1.422,
+"book": "Draft Kings"
+},
 "2026-11-29|BOS|SA": {
-"at": "2026-11-28T22:29:45Z",
-"ba": 2.67,
-"bh": 1.5,
-"book": "DraftKings"
+"at": "2026-11-29T12:21:12Z",
+"ba": 2.64,
+"bh": 1.51,
+"book": "Draft Kings"
+},
+"2026-11-29|DEN|TOR": {
+"at": "2026-11-29T12:21:12Z",
+"ba": 1.592,
+"bh": 2.42,
+"book": "Draft Kings"
 },
 "2026-11-29|IND|CHI": {
-"at": "2026-11-28T22:29:45Z",
-"ba": 1.833,
-"bh": 2.02,
-"book": "DraftKings"
+"at": "2026-11-29T12:21:12Z",
+"ba": 1.7,
+"bh": 2.19,
+"book": "Draft Kings",
+"close": true
+},
+"2026-11-29|LAL|MEM": {
+"at": "2026-11-29T12:21:12Z",
+"ba": 1.575,
+"bh": 2.46,
+"book": "Draft Kings"
 },
 "2026-11-29|MIA|CLE": {
-"at": "2026-11-28T22:29:45Z",
-"ba": 2.06,
-"bh": 1.794,
-"book": "DraftKings"
+"at": "2026-11-29T12:21:12Z",
+"ba": 1.901,
+"bh": 1.943,
+"book": "Draft Kings"
+},
+"2026-11-29|NO|POR": {
+"at": "2026-11-29T12:21:12Z",
+"ba": 4.51,
+"bh": 1.221,
+"book": "Draft Kings"
 },
 "2026-11-29|OKC|MIL": {
-"at": "2026-11-28T22:29:45Z",
-"ba": 1.156,
-"bh": 5.67,
-"book": "DraftKings"
+"at": "2026-11-29T12:21:12Z",
+"ba": 1.14,
+"bh": 5.83,
+"book": "Draft Kings",
+"close": true
+},
+"2026-11-29|ORL|DET": {
+"at": "2026-11-29T12:21:12Z",
+"ba": 2.64,
+"bh": 1.508,
+"book": "Draft Kings"
 },
 "2026-11-29|PHI|HOU": {
-"at": "2026-11-28T22:29:45Z",
-"ba": 5.58,
-"bh": 1.161,
-"book": "DraftKings"
+"at": "2026-11-29T12:21:12Z",
+"ba": 5.53,
+"bh": 1.16,
+"book": "Draft Kings",
+"close": true
+},
+"2026-11-29|PHX|UTAH": {
+"at": "2026-11-29T12:21:12Z",
+"ba": 1.493,
+"bh": 2.69,
+"book": "Draft Kings"
+},
+"2026-11-30|LAC|GS": {
+"at": "2026-11-29T12:21:12Z",
+"ba": 2.25,
+"bh": 1.676,
+"book": "Draft Kings"
+},
+"2026-11-30|MIN|SAC": {
+"at": "2026-11-29T12:21:12Z",
+"ba": 1.309,
+"bh": 3.61,
+"book": "Draft Kings"
 }
 },
 "nhl": {
@@ -4889,10 +4942,11 @@
 "close": true
 },
 "2026-11-28|MTL|VGK": {
-"at": "2026-11-28T16:10:14Z",
-"ba": 1.926,
-"bh": 1.893,
-"book": "Draft Kings"
+"at": "2026-11-29T12:21:24Z",
+"ba": 1.92,
+"bh": 1.89,
+"book": "Draft Kings",
+"close": true
 },
 "2026-11-28|PIT|BUF": {
 "at": "2026-11-28T12:21:21Z",
@@ -4909,10 +4963,11 @@
 "close": true
 },
 "2026-11-28|TBL|FLA": {
-"at": "2026-11-28T22:29:55Z",
-"ba": 1.926,
-"bh": 1.893,
-"book": "DraftKings"
+"at": "2026-11-29T12:21:24Z",
+"ba": 1.95,
+"bh": 1.86,
+"book": "Draft Kings",
+"close": true
 },
 "2026-11-28|WPG|NYI": {
 "at": "2026-11-28T12:21:21Z",
@@ -4922,82 +4977,93 @@
 "close": true
 },
 "2026-11-29|ANA|LAK": {
-"at": "2026-11-28T22:29:55Z",
+"at": "2026-11-29T12:21:24Z",
 "ba": 2.2,
-"bh": 1.704,
-"book": "DraftKings"
+"bh": 1.7,
+"book": "Draft Kings",
+"close": true
 },
 "2026-11-29|CGY|NYR": {
-"at": "2026-11-28T22:29:55Z",
+"at": "2026-11-29T12:21:24Z",
 "ba": 2.36,
-"bh": 1.617,
-"book": "DraftKings"
+"bh": 1.61,
+"book": "Draft Kings",
+"close": true
 },
 "2026-11-29|EDM|SEA": {
-"at": "2026-11-28T22:29:55Z",
-"ba": 1.588,
-"bh": 2.42,
-"book": "DraftKings"
+"at": "2026-11-29T12:21:24Z",
+"ba": 1.64,
+"bh": 2.3,
+"book": "Draft Kings",
+"close": true
 },
 "2026-11-29|MIN|CHI": {
-"at": "2026-11-28T22:29:55Z",
-"ba": 1.4,
-"bh": 3.05,
-"book": "DraftKings"
+"at": "2026-11-29T12:21:24Z",
+"ba": 1.388,
+"bh": 3.1,
+"book": "Draft Kings"
 },
 "2026-11-29|NSH|DET": {
-"at": "2026-11-28T22:29:55Z",
-"ba": 1.926,
-"bh": 1.893,
-"book": "DraftKings"
+"at": "2026-11-29T12:21:24Z",
+"ba": 1.83,
+"bh": 2.0,
+"book": "Draft Kings",
+"close": true
 },
 "2026-11-29|NYI|PHI": {
-"at": "2026-11-28T22:29:55Z",
-"ba": 1.847,
-"bh": 1.98,
-"book": "DraftKings"
+"at": "2026-11-29T12:21:24Z",
+"ba": 1.76,
+"bh": 2.1,
+"book": "Draft Kings",
+"close": true
 },
 "2026-11-29|OTT|CAR": {
-"at": "2026-11-28T22:29:55Z",
+"at": "2026-11-29T12:21:24Z",
 "ba": 3.15,
-"bh": 1.377,
-"book": "DraftKings"
+"bh": 1.37,
+"book": "Draft Kings",
+"close": true
 },
 "2026-11-29|SJS|COL": {
-"at": "2026-11-28T22:29:55Z",
+"at": "2026-11-29T12:21:24Z",
 "ba": 2.95,
 "bh": 1.42,
-"book": "DraftKings"
+"book": "Draft Kings",
+"close": true
 },
 "2026-11-29|TOR|PIT": {
-"at": "2026-11-28T22:29:55Z",
-"ba": 2.05,
-"bh": 1.8,
-"book": "DraftKings"
+"at": "2026-11-29T12:21:24Z",
+"ba": 2.1,
+"bh": 1.76,
+"book": "Draft Kings",
+"close": true
 },
 "2026-11-29|UTA|DAL": {
-"at": "2026-11-28T22:29:55Z",
+"at": "2026-11-29T12:21:24Z",
 "ba": 2.3,
-"bh": 1.645,
-"book": "DraftKings"
+"bh": 1.64,
+"book": "Draft Kings",
+"close": true
 },
 "2026-11-29|VAN|BOS": {
-"at": "2026-11-28T22:29:55Z",
-"ba": 3.3,
-"bh": 1.351,
-"book": "DraftKings"
+"at": "2026-11-29T12:21:24Z",
+"ba": 3.4,
+"bh": 1.336,
+"book": "Draft Kings"
 },
 "2026-11-29|WPG|NJD": {
-"at": "2026-11-28T22:29:55Z",
+"at": "2026-11-29T12:21:24Z",
 "ba": 2.54,
-"bh": 1.541,
-"book": "DraftKings"
+"bh": 1.54,
+"book": "Draft Kings",
+"close": true
 },
 "2026-11-29|WSH|STL": {
-"at": "2026-11-28T22:29:55Z",
-"ba": 1.769,
-"bh": 2.1,
-"book": "DraftKings"
+"at": "2026-11-29T12:21:24Z",
+"ba": 1.7,
+"bh": 2.2,
+"book": "Draft Kings",
+"close": true
 }
 }
 }
