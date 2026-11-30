@@ -57,6 +57,19 @@
         "TB": "TBL",
         "LA": "LAK"
       },
+      "rules": [
+        {
+          "name": "K",
+          "on": "h",
+          "bet": "a",
+          "min_ours": 50,
+          "book_below": 50,
+          "gap_above": 1,
+          "tracking_from": "2026-11-30",
+          "text": "Bet the away team on the moneyline (overtime and shootout count) when our chance for the home team, overtime included, is above 50%, the bookmaker's home chance (margin taken out) is below 50% and the home gap (ours minus the bookmaker's) is above +1 point, as the table shows them: we favour the home side, the bookmaker the away side.",
+          "found": "Picked from this season's games with the goals model: to 29 November 48 bets, 32 won, +9.2 units (+19%) on closing prices. Not checked on last season, and chosen on the same games it is measured on, so the live record is the real test."
+        }
+      ],
       "reg_margin": 0.078
     }
   },
