@@ -10,7 +10,21 @@
       "prior_weight": 8,
       "home_advantage": 2.6,
       "margin_sd": 13.2,
-      "unit": "points"
+      "unit": "points",
+      "rules": [
+        {
+          "name": "F",
+          "on": "h",
+          "bet": "a",
+          "min_ours": 50,
+          "book_below": 81,
+          "gap_at_most": -5,
+          "min_week": 2,
+          "tracking_from": "2026-11-30",
+          "text": "Bet the away team on the moneyline when our win chance for the home team is above 50%, the bookmaker's home chance (margin taken out) is below 81% and the home gap (ours minus the bookmaker's) is -5 points or lower, as the table shows them. Not in week 1, when our numbers are still only last season's.",
+          "found": "Picked from this season's games with the points model: weeks 2-12, 20 bets, 12 won, +22.2 units on closing prices (away prices are long: the home side is the clear favourite). Not checked on last season, and chosen on the same games it is measured on, so the live record is the real test."
+        }
+      ]
     },
     "nba": {
       "label": "NBA",
