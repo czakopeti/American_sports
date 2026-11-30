@@ -2073,46 +2073,46 @@
 "close": true
 },
 "2026-12-01|BOS|DAL": {
-"at": "2026-11-30T09:32:58Z",
+"at": "2026-11-30T10:04:00Z",
 "ba": 1.704,
 "bh": 2.2,
-"book": "Draft Kings"
+"book": "DraftKings"
 },
 "2026-12-01|DEN|DET": {
-"at": "2026-11-30T09:32:58Z",
+"at": "2026-11-30T10:04:00Z",
 "ba": 2.05,
 "bh": 1.806,
-"book": "Draft Kings"
+"book": "DraftKings"
 },
 "2026-12-01|LAL|HOU": {
-"at": "2026-11-30T09:32:58Z",
+"at": "2026-11-30T10:04:00Z",
 "ba": 3.01,
 "bh": 1.41,
-"book": "Draft Kings"
+"book": "DraftKings"
 },
 "2026-12-01|NO|SAC": {
-"at": "2026-11-30T09:32:58Z",
+"at": "2026-11-30T10:04:00Z",
 "ba": 1.704,
 "bh": 2.2,
-"book": "Draft Kings"
+"book": "DraftKings"
 },
 "2026-12-01|OKC|BKN": {
-"at": "2026-11-30T09:32:58Z",
+"at": "2026-11-30T10:04:00Z",
 "ba": 1.309,
 "bh": 3.61,
-"book": "Draft Kings"
+"book": "DraftKings"
 },
 "2026-12-01|SA|MIL": {
-"at": "2026-11-30T09:32:58Z",
+"at": "2026-11-30T10:04:00Z",
 "ba": 1.141,
 "bh": 6.06,
-"book": "Draft Kings"
+"book": "DraftKings"
 },
 "2026-12-01|WSH|CHA": {
-"at": "2026-11-30T09:32:58Z",
+"at": "2026-11-30T10:04:00Z",
 "ba": 2.25,
 "bh": 1.676,
-"book": "Draft Kings"
+"book": "DraftKings"
 }
 },
 "nhl": {
@@ -5120,40 +5120,40 @@
 "close": true
 },
 "2026-11-30|OTT|NSH": {
-"at": "2026-11-30T09:33:12Z",
+"at": "2026-11-30T10:04:12Z",
 "ba": 1.741,
 "bh": 2.14,
-"book": "Draft Kings"
+"book": "DraftKings"
 },
 "2026-12-01|CAR|NYR": {
-"at": "2026-11-30T09:33:12Z",
+"at": "2026-11-30T10:04:12Z",
 "ba": 1.488,
 "bh": 2.7,
-"book": "Draft Kings"
+"book": "DraftKings"
 },
 "2026-12-01|CBJ|PIT": {
-"at": "2026-11-30T09:33:12Z",
+"at": "2026-11-30T10:04:12Z",
 "ba": 1.98,
 "bh": 1.847,
-"book": "Draft Kings"
+"book": "DraftKings"
 },
 "2026-12-01|CHI|WPG": {
-"at": "2026-11-30T09:33:12Z",
+"at": "2026-11-30T10:04:12Z",
 "ba": 3.3,
 "bh": 1.351,
-"book": "Draft Kings"
+"book": "DraftKings"
 },
 "2026-12-01|MTL|UTA": {
-"at": "2026-11-30T09:33:12Z",
+"at": "2026-11-30T10:04:12Z",
 "ba": 1.909,
 "bh": 1.909,
-"book": "Draft Kings"
+"book": "DraftKings"
 },
 "2026-12-01|PHI|TOR": {
-"at": "2026-11-30T09:33:12Z",
+"at": "2026-11-30T10:04:12Z",
 "ba": 2.14,
 "bh": 1.741,
-"book": "Draft Kings"
+"book": "DraftKings"
 }
 }
 }
