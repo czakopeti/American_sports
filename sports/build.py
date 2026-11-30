@@ -36,6 +36,8 @@ def side_pick(pm: float, bh: float, ba: float, rule: dict) -> str | None:
     o, g = round(ours * 100, 1), round((ours - book) * 100, 1)
     if "min_ours" in rule and not o > rule["min_ours"]:
         return None
+    if "book_below" in rule and not round(book * 100, 1) < rule["book_below"]:  # bookmaker's chance (%) below
+        return None
     if "gap_above" in rule and not g > rule["gap_above"]:
         return None
     if "gap_below" in rule and not g < rule["gap_below"]:
