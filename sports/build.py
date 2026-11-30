@@ -42,6 +42,9 @@ def side_pick(pm: float, bh: float, ba: float, rule: dict) -> str | None:
         return None
     if "gap_at_most" in rule and not g <= rule["gap_at_most"]:
         return None
+    for sd, mx in (rule.get("book_max") or {}).items():  # bookmaker odds of a side at most this
+        if not round(bh if sd == "h" else ba, 2) <= mx:
+            return None
     return rule["bet"]
 
 

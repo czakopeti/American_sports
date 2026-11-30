@@ -11,28 +11,6 @@
       "home_advantage": 2.6,
       "margin_sd": 13.2,
       "unit": "points",
-      "rules": [
-        {
-          "name": "A",
-          "side": "a",
-          "min_gap": 0.01,
-          "max_gap": 1.0,
-          "tracking_from": "2026-11-24",
-          "text": "Bet our favourite when it is the away team and the bookmaker's chance for it (margin taken out) is at least 1 point higher than ours.",
-          "found": "Checked on closing moneylines with the EPA model, each week predicted only from earlier weeks: this season to week 11, 27 bets, 24 won, +24%; last season 43 bets, +9.8%. Low prices (about 1.40), so one loss costs a lot. On the page for testing only.",
-          "min_week": 2
-        },
-        {
-          "name": "H",
-          "bet": "h",
-          "min_ours": 50,
-          "gap_at_most": -12,
-          "tracking_from": "2026-11-25",
-          "text": "Bet the home team on the moneyline when our win chance for it is above 50% and the gap (ours minus the bookmaker's, margin taken out) is -12 points or lower, as the table shows them. Not in week 1, when our numbers are still only last season's.",
-          "found": "Checked on closing moneylines with the EPA model, each week predicted only from earlier weeks, week 1 left out: this season weeks 2-11, 12 bets, 11 won, +2.2 units (+18%); last season 19 bets, 14 won, -1.8 units (-9%). Very low prices (about 1.25-1.30), so one loss wipes out three or four wins. On the page for testing only.",
-          "min_week": 2
-        }
-      ],
       "epa": true
     },
     "nba": {
@@ -48,24 +26,17 @@
       "espn_aliases": {},
       "rules": [
         {
-          "name": "B1",
+          "name": "N",
           "on": "h",
           "bet": "a",
           "min_ours": 50,
-          "gap_above": 10.1,
-          "tracking_from": "2026-11-25",
-          "text": "Bet the away team on the moneyline when our win chance for the home team is above 50% and the home gap (ours minus the bookmaker's, margin taken out) is above +10.1 points, as the table shows them: the bookmaker likes the home side far less than we do.",
-          "found": "Checked on closing moneylines: this season to 23 November 17 bets, 13 won, +6.8 units (+40%), average price 1.78; last season 69 bets, 37 won, -8.0 units (-12%). On the page for testing only."
-        },
-        {
-          "name": "B2",
-          "on": "a",
-          "bet": "h",
-          "min_ours": 50,
-          "gap_above": 12.1,
-          "tracking_from": "2026-11-25",
-          "text": "Bet the home team on the moneyline when our win chance for the away team is above 50% and the away gap (ours minus the bookmaker's, margin taken out) is above +12.1 points, as the table shows them: the bookmaker likes the away side far less than we do.",
-          "found": "Checked on closing moneylines: this season to 23 November 10 bets, 9 won, +4.2 units (+42%), average price 1.58; last season 45 bets, 25 won, -8.4 units (-19%). On the page for testing only."
+          "gap_below": -2.5,
+          "book_max": {
+            "a": 3.3
+          },
+          "tracking_from": "2026-11-30",
+          "text": "Bet the away team on the moneyline when our win chance for the home team is above 50%, the home gap (ours minus the bookmaker's, margin taken out) is below -2.5 points and the bookmaker's away odds are 3.30 or less, as the table shows them.",
+          "found": "Picked from this season's games: to 29 November 31 bets, 19 won, +23.5 units (+76%) on closing prices. Not checked on last season, and chosen on the same games it is measured on, so the live record is the real test."
         }
       ]
     },
@@ -87,28 +58,6 @@
         "TB": "TBL",
         "LA": "LAK"
       },
-      "rules": [
-        {
-          "name": "R1",
-          "bet": "h",
-          "market": "reg",
-          "min_ours": 50,
-          "gap_below": -6,
-          "tracking_from": "2026-11-25",
-          "text": "Bet the home team to win in regulation (60 minutes) when our chance for it, overtime included, is above 50% and the gap (ours minus the bookmaker's, margin taken out) is below -6 points, as the table shows them.",
-          "found": "Picked from this season's games: to 23 November 30 bets, 23 won in regulation. Settled at the bookmaker's estimated 60-minute price (from the moneyline, see below): about +29% this season, against +65% at our own odds. The same games on the moneyline lost last season (about -14%). On the page for testing only."
-        },
-        {
-          "name": "R2",
-          "bet": "a",
-          "market": "reg",
-          "min_ours": 50,
-          "gap_below": 2,
-          "tracking_from": "2026-11-25",
-          "text": "Bet the away team to win in regulation (60 minutes) when our chance for it, overtime included, is above 50% and the gap (ours minus the bookmaker's, margin taken out) is below +2 points, as the table shows them.",
-          "found": "Picked from this season's games: to 23 November 89 bets, 53 won in regulation. Settled at the bookmaker's estimated 60-minute price (from the moneyline, see below): about +21% this season, against +37% at our own odds. On the moneyline these games won this season (about +7%) and lost last season (about -6%). On the page for testing only."
-        }
-      ],
       "xg": {
         "prior_share": 0.5,
         "prior_weight": 3
