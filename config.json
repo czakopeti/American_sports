@@ -10,8 +10,7 @@
       "prior_weight": 8,
       "home_advantage": 2.6,
       "margin_sd": 13.2,
-      "unit": "points",
-      "epa": true
+      "unit": "points"
     },
     "nba": {
       "label": "NBA",
@@ -57,10 +56,6 @@
         "SJ": "SJS",
         "TB": "TBL",
         "LA": "LAK"
-      },
-      "xg": {
-        "prior_share": 0.5,
-        "prior_weight": 3
       },
       "reg_margin": 0.078
     }
