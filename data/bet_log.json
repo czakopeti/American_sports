@@ -67,6 +67,45 @@
 "rule": "N",
 "side": "a",
 "t": "2026-12-01T00:00:00Z"
+},
+"2026-12-02|ATL|MIA|N": {
+"a": "ATL",
+"first_at": "2026-12-01T09:25:22Z",
+"h": "MIA",
+"last_at": "2026-12-01T09:25:22Z",
+"last_price": 2.14,
+"market": "ml",
+"on": true,
+"price": 2.14,
+"rule": "N",
+"side": "a",
+"t": "2026-12-02T00:30:00Z"
+},
+"2026-12-02|LAC|PHX|N": {
+"a": "LAC",
+"first_at": "2026-12-01T09:25:22Z",
+"h": "PHX",
+"last_at": "2026-12-01T09:25:22Z",
+"last_price": 3.02,
+"market": "ml",
+"on": true,
+"price": 3.02,
+"rule": "N",
+"side": "a",
+"t": "2026-12-02T02:00:00Z"
+},
+"2026-12-02|MIN|POR|N": {
+"a": "MIN",
+"first_at": "2026-12-01T09:25:22Z",
+"h": "POR",
+"last_at": "2026-12-01T09:25:22Z",
+"last_price": 2.19,
+"market": "ml",
+"on": true,
+"price": 2.19,
+"rule": "N",
+"side": "a",
+"t": "2026-12-02T04:00:00Z"
 }
 },
 "nfl": {
@@ -429,7 +468,7 @@
 "a": "FLA",
 "first_at": "2026-11-30T20:13:24Z",
 "h": "NYI",
-"last_at": "2026-11-30T20:13:24Z",
+"last_at": "2026-12-01T09:25:27Z",
 "last_price": 1.741,
 "market": "ml",
 "on": true,
