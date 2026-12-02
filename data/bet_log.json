@@ -1,4 +1,58 @@
 {
+"football": {
+"2026-12-02|Barcelona|Ath Madrid|A": {
+"a": "Ath Madrid",
+"first_at": "2026-12-02T12:09:02Z",
+"h": "Barcelona",
+"last_at": "2026-12-02T12:09:02Z",
+"last_price": 6.24,
+"lg": "La Liga",
+"on": true,
+"price": 6.24,
+"rule": "A",
+"side": "2",
+"t": "2026-12-02T20:30Z"
+},
+"2026-12-02|Chelsea|Crystal Palace|A": {
+"a": "Crystal Palace",
+"first_at": "2026-12-02T12:09:02Z",
+"h": "Chelsea",
+"last_at": "2026-12-02T12:09:02Z",
+"last_price": 5.07,
+"lg": "Premier League",
+"on": true,
+"price": 5.07,
+"rule": "A",
+"side": "2",
+"t": "2026-12-02T19:30Z"
+},
+"2026-12-02|Man City|Leeds|A": {
+"a": "Leeds",
+"first_at": "2026-12-02T12:09:02Z",
+"h": "Man City",
+"last_at": "2026-12-02T12:09:02Z",
+"last_price": 4.75,
+"lg": "Premier League",
+"on": true,
+"price": 4.75,
+"rule": "A",
+"side": "2",
+"t": "2026-12-02T19:30Z"
+},
+"2026-12-03|Tottenham|Fulham|A": {
+"a": "Fulham",
+"first_at": "2026-12-02T12:09:02Z",
+"h": "Tottenham",
+"last_at": "2026-12-02T12:09:02Z",
+"last_price": 4.5,
+"lg": "Premier League",
+"on": true,
+"price": 4.5,
+"rule": "A",
+"side": "2",
+"t": "2026-12-03T20:00Z"
+}
+},
 "nba": {
 "2026-11-29|DEN|TOR|B1": {
 "a": "DEN",
@@ -112,7 +166,7 @@
 "a": "MEM",
 "first_at": "2026-12-02T07:59:03Z",
 "h": "DET",
-"last_at": "2026-12-02T07:59:03Z",
+"last_at": "2026-12-02T12:08:52Z",
 "last_price": 3.16,
 "market": "ml",
 "on": true,
