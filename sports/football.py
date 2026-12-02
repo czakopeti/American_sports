@@ -9,7 +9,7 @@ average), and stays even if the signal goes away.
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from sports.data import _get
 
@@ -62,7 +62,6 @@ def build(fc: dict, ua: str, log: dict, now: datetime) -> dict:
                 res = "1" if sc[0] > sc[1] else "X" if sc[0] == sc[1] else "2"
                 won = res == e["side"]
                 e.update(won=won, hs=sc[0], as_=sc[1], profit=round(e["price"] - 1 if won else -1, 3))
-    cut = (now - timedelta(days=60)).strftime("%Y-%m-%d")
     out_rules = []
     for name, r in rules.items():
         since = tracking.get(name) or v.get("tracking_from") or "9999"
@@ -71,7 +70,7 @@ def build(fc: dict, ua: str, log: dict, now: datetime) -> dict:
         back = (f"This season, average prices: {s['n']} bets, {s['won']} won, {s['profit']:+.1f} units ({s['roi'] * 100:+.1f}%)"
                 if s.get("n") else "")
         out_rules.append({"name": name, "text": r.get("what") or "", "found": r.get("found_text") or "", "since": since,
-                          "backtest": back, "live": [e for e in live if e["t"][:10] >= cut],
+                          "backtest": back, "live": live,
                           "live_all": {"n": sum(1 for e in live if "won" in e), "won": sum(1 for e in live if e.get("won")),
                                        "profit": round(sum(e.get("profit", 0) for e in live if "won" in e), 2)}})
     return {"key": "football", "label": fc.get("label", "Football"), "picks": sorted(picks, key=lambda p: p["t"]), "rules": out_rules}

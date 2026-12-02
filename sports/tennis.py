@@ -10,7 +10,7 @@ price, and stays even if the signal goes away.
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 from sports.data import _get
@@ -90,7 +90,5 @@ def build(tc: dict, ua: str, log: dict, now: datetime) -> dict:
                 if h.get("retired"):
                     e["retired"] = True
     live = sorted((e for e in tl.values() if e["date"] >= rule["tracking_from"]), key=lambda e: e["t"])
-    # Keep the payload small: matches of the last 60 days.
-    cut = (now - timedelta(days=60)).strftime("%Y-%m-%d")
     return {"key": "tennis", "label": tc.get("label", "Tennis"), "picks": sorted(picks, key=lambda p: p["t"]),
-            "rule": rule | {"live": [e for e in live if e["date"] >= cut]}}
+            "rule": rule | {"live": live}}
