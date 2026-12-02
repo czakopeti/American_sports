@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from sports import data, epa, market, model, nhl_xg, tennis
+from sports import data, epa, football, market, model, nhl_xg, tennis
 
 
 def _num(v, d=2):
@@ -272,6 +272,11 @@ def build(root: Path, cfg: dict, today: date) -> dict:
             out["tennis"] = tennis.build(cfg["tennis"], cfg["user_agent"], log, datetime.now(timezone.utc))
         except Exception as exc:  # noqa: BLE001 - the American leagues still stand
             out["errors"].append(f"Tennis: {exc}")
+    if cfg.get("football"):
+        try:
+            out["football"] = football.build(cfg["football"], cfg["user_agent"], log, datetime.now(timezone.utc))
+        except Exception as exc:  # noqa: BLE001 - the other leagues still stand
+            out["errors"].append(f"Football: {exc}")
     market.save(store_path, store)
     log_path.write_text(json.dumps(log, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     return out
