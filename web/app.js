@@ -143,6 +143,35 @@ const dayKey = (t) => new Date(t).toLocaleDateString("en-CA");
 const dayLabel = (k) => new Date(k + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
 const hm = (t) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 // Every pick of every rule, still to be played, and the last few days' results.
+/* ---------- P&L: every settled bet-log pick of the current rules, 1 unit each, at the logged price ---------- */
+function pnlRows() {
+  const out = [];
+  D.sports.forEach((s) => rulesOf(s).forEach((r) => settled(r).forEach((x) => out.push({ k: s.key, label: s.label, t: x.t, price: x.price, won: x.won, profit: x.profit, gone: x.on === false }))));
+  const T = D.tennis;
+  if (T) (T.rule.live || []).filter((x) => x.won != null).forEach((x) => out.push({ k: "tennis", label: T.label, t: x.t, price: x.price, won: x.won, profit: x.profit, gone: x.on === false }));
+  const F = D.football;
+  if (F) F.rules.forEach((r) => (r.live || []).filter((x) => x.won != null).forEach((x) => out.push({ k: "football", label: F.label, t: x.t, price: x.price, won: x.won, profit: x.profit, gone: x.on === false })));
+  return out;
+}
+function pnlPanel() {
+  const all = pnlRows(), main = all.filter((x) => !x.gone), gone = all.filter((x) => x.gone);
+  const order = [...D.sports.map((s) => [s.key, s.label]), ...(D.tennis ? [["tennis", D.tennis.label]] : []), ...(D.football ? [["football", D.football.label]] : [])];
+  const sum = (L) => { const n = L.length, w = L.filter((x) => x.won).length, p = L.reduce((a, x) => a + x.profit, 0), o = n ? L.reduce((a, x) => a + x.price, 0) / n : 0; return { n, w, p, o }; };
+  const cell = (L) => { const s = sum(L); return s.n ? `<td class="mono">${s.n}</td><td class="mono">${s.w}</td><td class="mono">${s.o.toFixed(2)}</td><td class="mono"><b class="${s.p > 0 ? "ok" : s.p < 0 ? "no" : ""}">${sgn(s.p)}</b></td><td class="mono">${pct(s.p / s.n)}</td>` : `<td class="mono">0</td><td class="mono">–</td><td class="mono">–</td><td class="mono">–</td><td class="mono">–</td>`; };
+  const table = (L, total) => `<div class="tw"><table><thead><tr><th class="l">League</th><th>Bets</th><th>Won</th><th>Avg odds</th><th>Profit (units)</th><th>ROI</th></tr></thead><tbody>
+    ${order.map(([k, label]) => `<tr><td class="l" style="${lbar({ key: k })};padding-left:12px">${lg({ key: k, label })}</td>${cell(L.filter((x) => x.k === k))}</tr>`).join("")}
+    ${total ? `<tr><td class="l"><b>All</b></td>${cell(L)}</tr>` : ""}</tbody></table></div>`;
+  const months = [...new Set(main.map((x) => x.t.slice(0, 7)))].sort().reverse();
+  const mname = (m) => new Date(m + "-15T12:00:00Z").toLocaleString("en-GB", { month: "long", year: "numeric" });
+  return `<div class="panel"><b>P&L</b>
+    <p class="note" style="margin:6px 0 0">Every settled pick of the current rules in the bet log, 1 unit each, at the price when it first appeared on this page. Picks whose signal went away before the start are left out here and counted below.</p>
+    ${table(main, true)}
+    ${months.length > 1 ? `<div class="tw"><table><thead><tr><th class="l">Month</th>${order.map(([k, label]) => `<th>${esc(label)}</th>`).join("")}<th>All</th></tr></thead><tbody>
+      ${months.map((m) => { const L = main.filter((x) => x.t.slice(0, 7) === m); const v = (Q) => { const s = sum(Q); return s.n ? `<span class="${s.p > 0 ? "ok" : s.p < 0 ? "no" : ""}">${sgn(s.p)}</span> <span class="sub" style="display:inline">(${s.n})</span>` : "–"; };
+        return `<tr><td class="l">${esc(mname(m))}</td>${order.map(([k]) => `<td class="mono">${v(L.filter((x) => x.k === k))}</td>`).join("")}<td class="mono"><b>${v(L)}</b></td></tr>`; }).join("")}</tbody></table></div>` : ""}
+    <p style="margin:14px 0 0"><b>Signal went away before the start</b> <span class="note">(not in the P&L above; only if you had already bet them)</span></p>
+    ${gone.length ? table(gone, true) : `<p class="note" style="margin:4px 0 0">None so far.</p>`}</div>`;
+}
 function betsPage() {
   const now = Date.now(), open = [], done = [];
   D.sports.forEach((s, si) => {
@@ -203,6 +232,7 @@ function betsPage() {
   ${days.length ? days.map((k) => `<div class="panel"><b>${esc(dayLabel(k))}</b><div class="tw"><table><thead><tr><th class="l">Time</th><th class="l">League</th><th>Rule</th><th class="l">Bet on</th><th class="l">Market</th><th>Price</th><th>Our chance</th></tr></thead><tbody>
     ${open.filter((o) => dayKey(o.m.t) === k).map(row).join("")}</tbody></table></div></div>`).join("") : `<div class="panel"><p class="note" style="margin:10px 0">No bets right now. NBA and NHL prices usually come in during the day; check again in the evening.</p></div>`}
   <p class="note">Price: the bookmaker's moneyline (DraftKings, or the NFL market line), the latest we have seen; take the bet if your bookmaker pays about the same or more. For 60-minute bets we have no bookmaker three-way price: the first number is the bookmaker's price estimated from its moneyline (about what you will be offered), the second our own fair odds (the model sees value if your bookmaker pays at least that).</p>
+  ${pnlPanel()}
   <div class="panel"><b>Last three days (bet log)</b><div class="tw"><table><thead><tr><th class="l">Game</th><th class="l">League</th><th>Rule</th><th class="l">Bet on</th><th>Price</th><th>Result</th><th>Profit</th></tr></thead><tbody>
     ${recent.length ? recent.map((d) => d.foot ? `<tr><td class="l" style="${lbar(d.s)};padding-left:12px"><span class="sub">${esc(new Date(d.x.t).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))} · ${esc(d.x.lg)}</span>${esc(d.x.h)} – ${esc(d.x.a)}</td><td class="l">${lg(d.s)}</td><td><span style="display:inline-block;padding:0 6px;border-radius:5px;background:var(--ink);color:var(--bg);font-weight:800;font-size:11px">${esc(d.r.name)}</span></td><td class="l">${esc(d.x.side === "2" ? d.x.a : d.x.h)}</td><td class="mono">${d.x.price.toFixed(2)}</td><td class="mono">${d.x.hs}–${d.x.as_}</td><td class="mono"><span class="${d.x.won ? "ok" : "no"}">${sgn(d.x.profit)}</span></td></tr>` : d.tennis ? `<tr><td class="l" style="${lbar(d.s)};padding-left:12px"><span class="sub">${esc(new Date(d.x.t).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))} · ${esc(d.x.event || "")}</span>${esc(d.x.p1)} v ${esc(d.x.p2)}</td><td class="l">${lg(d.s)}</td><td><span style="display:inline-block;padding:0 6px;border-radius:5px;background:var(--ink);color:var(--bg);font-weight:800;font-size:11px">${esc(d.r.name)}</span></td><td class="l">${esc(d.x.side === 1 ? d.x.p1 : d.x.p2)}</td><td class="mono">${d.x.price.toFixed(2)}</td><td class="mono">${esc(d.x.score || "")}${d.x.retired ? ' <span class="sub" style="display:inline">ret.</span>' : ""}</td><td class="mono"><span class="${d.x.won ? "ok" : "no"}">${sgn(d.x.profit)}</span></td></tr>` : `<tr><td class="l" style="${lbar(d.s)};padding-left:12px"><span class="sub">${esc(new Date(d.x.t).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}</span>${esc(d.x.a)} @ ${esc(d.x.h)}</td><td class="l">${lg(d.s)}</td><td><span style="display:inline-block;padding:0 6px;border-radius:5px;background:var(--ink);color:var(--bg);font-weight:800;font-size:11px">${esc(d.r.name)}</span></td><td class="l">${esc(d.x.side === "a" ? d.x.a : d.x.h)}${d.r.market === "reg" ? ' <span class="sub" style="display:inline">60 min</span>' : ""}</td><td class="mono">${d.x.price.toFixed(2)}</td><td class="mono">${d.x.as_}–${d.x.hs}${d.x.pt ? ` <span class="sub" style="display:inline">${esc(d.x.pt)}</span>` : ""}</td><td class="mono"><span class="${d.x.won ? "ok" : "no"}">${sgn(d.x.profit)}</span></td></tr>`).join("") : `<tr><td class="l note" colspan="7">No settled bets in the last three days.</td></tr>`}
   </tbody></table></div></div>
