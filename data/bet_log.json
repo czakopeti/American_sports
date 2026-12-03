@@ -43,7 +43,7 @@
 "a": "Fulham",
 "first_at": "2026-12-02T12:09:02Z",
 "h": "Tottenham",
-"last_at": "2026-12-02T15:45:13Z",
+"last_at": "2026-12-03T10:13:51Z",
 "last_price": 4.5,
 "lg": "Premier League",
 "on": true,
@@ -240,6 +240,19 @@
 "on": true,
 "price": 1.111,
 "rule": "A",
+"side": "a",
+"t": "2026-12-06T21:25:00Z"
+},
+"2026-12-06|CAR|MIN|F": {
+"a": "CAR",
+"first_at": "2026-12-03T10:13:35Z",
+"h": "MIN",
+"last_at": "2026-12-03T10:13:35Z",
+"last_price": 3.61,
+"market": "ml",
+"on": true,
+"price": 3.61,
+"rule": "F",
 "side": "a",
 "t": "2026-12-06T21:25:00Z"
 },
