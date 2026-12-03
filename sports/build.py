@@ -145,8 +145,10 @@ def sport_json(key: str, cfg: dict, ua: str, today: date, min_home: int, store: 
                 bh, ba = market.ml_to_decimal(item["mlh"]), market.ml_to_decimal(item["mla"])
                 if bh and ba:
                     item.update(bh=bh, ba=ba)
+                closing = bool(bh and ba)  # nflverse's moneylines are the closing lines
             else:
                 b = book.get(market.key({"t": r.kickoff, "a": r.away, "h": r.home}))
+                closing = bool(b and b.get("close"))
                 if b:
                     item.update(bh=b["bh"], ba=b["ba"])
             # Our home chance for the bookmaker's market: the moneyline, overtime included.
@@ -180,6 +182,14 @@ def sport_json(key: str, cfg: dict, ua: str, today: date, min_home: int, store: 
                         e.pop("off_at", None)
                 elif upcoming and lk in blog and blog[lk].get("on"):
                     blog[lk].update(on=False, off_at=stamp)  # shown earlier, gone now: still counts if you bet it
+                # Once a game is over and its closing price is known: a logged pick the rule no longer
+                # makes at the last price before the start is one whose signal went away, even if no
+                # update ran between the price move and the start.
+                if r.done and closing and lk in blog and blog[lk].get("on") and "close_checked" not in blog[lk]:
+                    e = blog[lk]
+                    e["close_checked"] = True
+                    if pick != e["side"]:
+                        e.update(on=False, off_at=r.kickoff, off_why="closing price")
                 if not pick:
                     continue
                 item.setdefault("picks", []).append([rule["name"], pick])
