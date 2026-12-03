@@ -58,6 +58,45 @@ def _espn_like(cfg: dict, ua: str, year: int, kind: str) -> pd.DataFrame:
     return out.drop(columns="t").sort_values("kickoff").reset_index(drop=True)
 
 
+ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={day}"
+
+
+def espn_finals(j: dict) -> dict:
+    """(home, away) ESPN codes -> (home score, away score) for the games ESPN marks as completed."""
+    out = {}
+    for e in j.get("events", []):
+        c = (e.get("competitions") or [{}])[0]
+        if not (c.get("status") or e.get("status") or {}).get("type", {}).get("completed"):
+            continue
+        side = {t.get("homeAway"): t for t in c.get("competitors", [])}
+        try:
+            h, a = side["home"], side["away"]
+            out[(h["team"]["abbreviation"], a["team"]["abbreviation"])] = (int(h["score"]), int(a["score"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out
+
+
+def fill_nba_from_espn(cur: pd.DataFrame, ua: str, now: pd.Timestamp, days: int = 4) -> int:
+    """The NBA schedule file is rebuilt once or twice a day and sometimes leaves last night's games
+    unfinished. For games that should be over (started 3+ hours ago, last few days), take the final
+    score from ESPN's scoreboard, the same feed the schedule file is built from (same team codes)."""
+    t = pd.to_datetime(cur.kickoff, utc=True)
+    todo = cur[(~cur.done.astype(bool)) & (t < now - pd.Timedelta(hours=3)) & (t > now - pd.Timedelta(days=days))]
+    filled = 0
+    for day in sorted(set(todo.group)):
+        try:
+            fin = espn_finals(json.loads(_get(ESPN_SCOREBOARD.format(day=day.replace("-", "")), ua)))
+        except Exception:  # noqa: BLE001 - keep the schedule file's state
+            continue
+        for i in todo.index[todo.group == day]:
+            sc = fin.get((cur.at[i, "home"], cur.at[i, "away"]))
+            if sc:
+                cur.at[i, "hs"], cur.at[i, "as_"], cur.at[i, "done"] = sc[0], sc[1], True
+                filled += 1
+    return filled
+
+
 def daily(kind: str, cfg: dict, ua: str, today: date, min_home: int) -> tuple[pd.DataFrame, pd.DataFrame]:
     end = _season_end_year(today)
     cur = _espn_like(cfg, ua, end, kind)
@@ -71,6 +110,10 @@ def daily(kind: str, cfg: dict, ua: str, today: date, min_home: int) -> tuple[pd
     if not cur.done.any() or cur.home.value_counts().max() < min_home:
         keep = set(cur.home) | set(cur.away)
     cur = cur[cur.home.isin(keep) & cur.away.isin(keep)]
+    if kind == "nba":
+        cur = cur.copy()
+        cur["hs"], cur["as_"] = cur.hs.astype("float"), cur.as_.astype("float")
+        fill_nba_from_espn(cur, ua, pd.Timestamp.now(tz="UTC"))
     pt = prev.home.value_counts(); pkeep = set(pt[pt >= min_home].index)
     prev = prev[prev.home.isin(pkeep) & prev.away.isin(pkeep)]
     return cur.reset_index(drop=True), prev.reset_index(drop=True)
