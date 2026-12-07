@@ -163,7 +163,7 @@
 "a": "Cagliari",
 "first_at": "2026-12-05T08:05:25Z",
 "h": "Fiorentina",
-"last_at": "2026-12-07T05:53:34Z",
+"last_at": "2026-12-07T06:00:57Z",
 "last_price": 4.85,
 "lg": "Serie A",
 "on": true,
@@ -316,6 +316,19 @@
 "rule": "N",
 "side": "a",
 "t": "2026-12-06T03:00:00Z"
+},
+"2026-12-08|MIA|IND|W": {
+"a": "MIA",
+"first_at": "2026-12-07T06:00:45Z",
+"h": "IND",
+"last_at": "2026-12-07T06:00:45Z",
+"last_price": 1.971,
+"market": "ml",
+"on": true,
+"price": 1.971,
+"rule": "W",
+"side": "a",
+"t": "2026-12-08T00:00:00Z"
 }
 },
 "nfl": {
@@ -481,7 +494,7 @@
 "a": "HOU",
 "first_at": "2026-12-07T05:45:20Z",
 "h": "WAS",
-"last_at": "2026-12-07T05:53:19Z",
+"last_at": "2026-12-07T06:00:42Z",
 "last_price": 2.54,
 "market": "ml",
 "on": true,
@@ -508,7 +521,7 @@
 "a": "NYG",
 "first_at": "2026-12-07T05:45:20Z",
 "h": "SEA",
-"last_at": "2026-12-07T05:53:19Z",
+"last_at": "2026-12-07T06:00:42Z",
 "last_price": 3.53,
 "market": "ml",
 "on": true,
