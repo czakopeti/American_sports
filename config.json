@@ -13,26 +13,14 @@
       "unit": "points",
       "rules": [
         {
-          "name": "F",
-          "on": "h",
-          "bet": "a",
-          "min_ours": 50,
-          "book_below": 81,
-          "gap_at_most": -5,
-          "min_week": 2,
-          "tracking_from": "2026-11-30",
-          "text": "Bet the away team on the moneyline when our win chance for the home team is above 50%, the bookmaker's home chance (margin taken out) is below 81% and the home gap (ours minus the bookmaker's) is -5 points or lower, as the table shows them. Not in week 1, when our numbers are still only last season's.",
-          "found": "Picked from this season's games with the points model: weeks 2-12, 20 bets, 11 won (one tie), +22.2 units on closing prices (away prices are long: the home side is the clear favourite). Not checked on last season, and chosen on the same games it is measured on, so the live record is the real test."
-        },
-        {
           "name": "C",
           "kind": "close_dog",
           "close_margin": 8,
-          "min_gap": 3,
+          "min_gap": 2,
           "min_week": 3,
           "tracking_from": "2026-12-07",
-          "text": "Close-game underdog: count each team's wins and losses this season in games decided by 8 points or fewer. When one team's close-game record (wins minus losses) is at least 3 better than its opponent's and the bookmakers still have it as the underdog, bet it on the moneyline. When the close-game winner is the favourite, no bet. From week 3.",
-          "found": "Found on 6 December on the last two seasons, closing moneylines: 2025 38 bets, 24 won, +67%; 2026 to week 13 15 bets, 9 won, +67%. When the close-game winner was the favourite it lost the margin (about -6%) both years, so only the underdog side is bet. The split was chosen after seeing both seasons, so the live record is the real test."
+          "text": "Close-game underdog: count each team's wins and losses this season in games decided by 8 points or fewer. When one team's close-game record (wins minus losses) is at least 2 better than its opponent's and the bookmakers still have it as the underdog, bet it on the moneyline. When the close-game winner is the favourite, no bet. From week 3.",
+          "found": "Found on 6-7 December on the last two seasons, closing moneylines, gap of 2 or more: 2025 51 bets, +47%; 2026 to week 13 27 bets, +44%. Nearly every close-game cut-off (3 to 14 points) and gap (2 to 4) was positive in both seasons. When the close-game winner was the favourite it lost the margin (about -6%) both years, so only the underdog side is bet. Chosen after seeing both seasons, so the live record is the real test."
         }
       ]
     },
