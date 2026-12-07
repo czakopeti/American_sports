@@ -48,6 +48,15 @@
           "tracking_from": "2026-11-30",
           "text": "Bet the away team on the moneyline when our win chance for the home team is above 50%, the home gap (ours minus the bookmaker's, margin taken out) is below -2.5 points and the bookmaker's away odds are 3.30 or less, as the table shows them.",
           "found": "Picked from this season's games: to 29 November 31 bets, 19 won, +23.5 units (+76%) on closing prices. Not checked on last season, and chosen on the same games it is measured on, so the live record is the real test."
+        },
+        {
+          "name": "W",
+          "kind": "record_dog",
+          "min_games": 10,
+          "min_diff": 0.1,
+          "tracking_from": "2026-12-07",
+          "text": "Better-record underdog: when both teams have played at least 10 games this season and the bookmakers' underdog has a win share at least 10 percentage points better than the favourite's, bet the underdog on the moneyline.",
+          "found": "Found on 7 December. 2025-26, with moneylines worked out from the closing spreads (these flatter underdogs by about 4-5%): 65 bets, +39% (about +34% after that correction), up in every month from November to March. 2026-27 to date on real closing moneylines: 12 bets, 9 won, +74%. The same idea as NFL rule C: the market marks down teams whose record beats their point margin. Chosen after seeing both seasons, so the live record is the real test."
         }
       ]
     },
