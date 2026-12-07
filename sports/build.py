@@ -24,6 +24,41 @@ def reg_book_price(bh: float, ba: float, px: float, side: str, margin: float) ->
     return round(1 / ((q - 0.5 * px) * (1 + margin)), 3)
 
 
+def close_records(P, margin: int) -> dict:
+    """Game key -> ((home wins, home losses), (away wins, away losses)) in this season's close games
+    (decided by `margin` points or fewer) played before that game starts."""
+    done = P[P.done.astype(bool)].sort_values("kickoff")
+    fh = done.fhs if "fhs" in done else done.hs
+    fa = done.fas if "fas" in done else done.as_
+    played = list(zip(done.kickoff, done.home, done.away, fh, fa))
+    out, w, l, i = {}, {}, {}, 0
+    for r in P.sort_values("kickoff").itertuples():
+        while i < len(played) and played[i][0] < r.kickoff:
+            _, h, a, hs, as_ = played[i]
+            d = int(hs) - int(as_)
+            if 0 < abs(d) <= margin:
+                win, lose = (h, a) if d > 0 else (a, h)
+                w[win] = w.get(win, 0) + 1
+                l[lose] = l.get(lose, 0) + 1
+            i += 1
+        out[market.key({"t": r.kickoff, "a": r.away, "h": r.home})] = (
+            (w.get(r.home, 0), l.get(r.home, 0)), (w.get(r.away, 0), l.get(r.away, 0)))
+    return out
+
+
+def close_pick(close: tuple | None, bh: float, ba: float, rule: dict) -> str | None:
+    """Rule kind close_dog: back the team with the better close-game record (wins minus losses) when it is
+    ahead by at least min_gap and the bookmakers have it as the underdog."""
+    if not close or bh == ba:
+        return None
+    gap = (close[0][0] - close[0][1]) - (close[1][0] - close[1][1])
+    if abs(gap) < rule["min_gap"]:
+        return None
+    side = "h" if gap > 0 else "a"
+    fav = "h" if bh < ba else "a"
+    return side if side != fav else None
+
+
 def side_pick(pm: float, bh: float, ba: float, rule: dict) -> str | None:
     """A rule on one named side ("bet": "h" or "a"), read off the numbers as the table shows them
     (one decimal): our chance incl. overtime above "min_ours" (%), and the gap (ours minus the
@@ -133,6 +168,8 @@ def sport_json(key: str, cfg: dict, ua: str, today: date, min_home: int, store: 
     now = datetime.now(timezone.utc)
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     finals: dict[str, tuple] = {}
+    margins = {r["close_margin"] for r in rules if r.get("kind") == "close_dog"}
+    closes = {m: close_records(P, m) for m in margins}
     groups = []
     for grp, g in P.groupby("group", sort=True):
         games = []
@@ -167,7 +204,12 @@ def sport_json(key: str, cfg: dict, ua: str, today: date, min_home: int, store: 
                     break
                 if rule.get("min_week") and int(grp) < rule["min_week"]:
                     continue  # NFL week 1: our numbers are still only last season's
-                pick = (side_pick if "bet" in rule else rule_pick)(pm, item["bh"], item["ba"], rule)
+                if rule.get("kind") == "close_dog":
+                    cr = closes[rule["close_margin"]].get(gkey)
+                    item["close"] = [f"{cr[0][0]}-{cr[0][1]}", f"{cr[1][0]}-{cr[1][1]}"] if cr else None
+                    pick = close_pick(cr, item["bh"], item["ba"], rule)
+                else:
+                    pick = (side_pick if "bet" in rule else rule_pick)(pm, item["bh"], item["ba"], rule)
                 lk = f"{gkey}|{rule['name']}"
                 if upcoming and pick:
                     price_now = (reg_book_price(item["bh"], item["ba"], r.px, pick, sc.get("reg_margin", 0.078))
