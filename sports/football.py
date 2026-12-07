@@ -32,7 +32,9 @@ def build(fc: dict, ua: str, log: dict, now: datetime) -> dict:
             continue
         for k in m.get("marks") or []:
             idx = 0 if k["side"] == "1" else 2
-            chances = m.get("nh") if rules.get(k["rule"], {}).get("kind") == "away_dog" else m.get("ha") if rules.get(k["rule"], {}).get("kind") == "reverse" else m.get("p")
+            kind = rules.get(k["rule"], {}).get("kind")
+            # Our chance for the pick where the rule has one; rule P (table_fav) works from the table, not a model.
+            chances = m.get("nh") if kind == "away_dog" else m.get("ha") if kind == "reverse" else None if kind == "table_fav" else m.get("p")
             prob = chances[idx] if chances else None
             p = {"t": m["t"], "lg": m["lg"], "h": m["h"], "a": m["a"], "rule": k["rule"], "side": k["side"],
                  "price": m["avg"][idx], "prob": prob, "fair": round(1 / prob, 2) if prob else None}
