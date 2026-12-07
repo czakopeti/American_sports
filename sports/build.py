@@ -46,6 +46,36 @@ def close_records(P, margin: int) -> dict:
     return out
 
 
+def win_records(P) -> dict:
+    """Game key -> ((home wins, home games), (away wins, away games)) this season before that game starts."""
+    done = P[P.done.astype(bool)].sort_values("kickoff")
+    fh = done.fhs if "fhs" in done else done.hs
+    fa = done.fas if "fas" in done else done.as_
+    played = list(zip(done.kickoff, done.home, done.away, fh, fa))
+    out, w, n, i = {}, {}, {}, 0
+    for r in P.sort_values("kickoff").itertuples():
+        while i < len(played) and played[i][0] < r.kickoff:
+            _, h, a, hs, as_ = played[i]
+            for t, won in ((h, int(hs) > int(as_)), (a, int(as_) > int(hs))):
+                n[t] = n.get(t, 0) + 1
+                w[t] = w.get(t, 0) + (1 if won else 0)
+            i += 1
+        out[market.key({"t": r.kickoff, "a": r.away, "h": r.home})] = (
+            (w.get(r.home, 0), n.get(r.home, 0)), (w.get(r.away, 0), n.get(r.away, 0)))
+    return out
+
+
+def record_pick(rec: tuple | None, bh: float, ba: float, rule: dict) -> str | None:
+    """Rule kind record_dog: back the bookmakers' underdog when its win share this season is at least
+    min_diff better than the favourite's and both have played min_games."""
+    if not rec or bh == ba or min(rec[0][1], rec[1][1]) < rule["min_games"]:
+        return None
+    wh, wa = rec[0][0] / rec[0][1], rec[1][0] / rec[1][1]
+    dog = "a" if bh < ba else "h"
+    diff = (wh - wa) if dog == "h" else (wa - wh)
+    return dog if diff >= rule["min_diff"] - 1e-9 else None
+
+
 def close_pick(close: tuple | None, bh: float, ba: float, rule: dict) -> str | None:
     """Rule kind close_dog: back the team with the better close-game record (wins minus losses) when it is
     ahead by at least min_gap and the bookmakers have it as the underdog."""
@@ -170,6 +200,7 @@ def sport_json(key: str, cfg: dict, ua: str, today: date, min_home: int, store: 
     finals: dict[str, tuple] = {}
     margins = {r["close_margin"] for r in rules if r.get("kind") == "close_dog"}
     closes = {m: close_records(P, m) for m in margins}
+    wins = win_records(P) if any(r.get("kind") == "record_dog" for r in rules) else {}
     groups = []
     for grp, g in P.groupby("group", sort=True):
         games = []
@@ -208,6 +239,10 @@ def sport_json(key: str, cfg: dict, ua: str, today: date, min_home: int, store: 
                     cr = closes[rule["close_margin"]].get(gkey)
                     item["close"] = [f"{cr[0][0]}-{cr[0][1]}", f"{cr[1][0]}-{cr[1][1]}"] if cr else None
                     pick = close_pick(cr, item["bh"], item["ba"], rule)
+                elif rule.get("kind") == "record_dog":
+                    wr = wins.get(gkey)
+                    item["rec"] = [f"{wr[0][0]}-{wr[0][1] - wr[0][0]}", f"{wr[1][0]}-{wr[1][1] - wr[1][0]}"] if wr else None
+                    pick = record_pick(wr, item["bh"], item["ba"], rule)
                 else:
                     pick = (side_pick if "bet" in rule else rule_pick)(pm, item["bh"], item["ba"], rule)
                 lk = f"{gkey}|{rule['name']}"
