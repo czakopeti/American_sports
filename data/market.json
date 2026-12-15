@@ -2597,10 +2597,11 @@
 "book": "Draft Kings"
 },
 "2026-12-15|BKN|DET": {
-"at": "2026-12-14T21:56:03Z",
-"ba": 3.85,
-"bh": 1.28,
-"book": "Draft Kings"
+"at": "2026-12-15T03:34:55Z",
+"ba": 2.06,
+"bh": 1.72,
+"book": "DraftKings - Live Odds",
+"close": true
 },
 "2026-12-15|GS|MEM": {
 "at": "2026-12-14T21:56:03Z",
@@ -2609,16 +2610,18 @@
 "book": "Draft Kings"
 },
 "2026-12-15|MIA|CHI": {
-"at": "2026-12-14T21:56:03Z",
-"ba": 1.311,
-"bh": 3.6,
-"book": "Draft Kings"
+"at": "2026-12-15T03:34:55Z",
+"ba": 1.28,
+"bh": 3.79,
+"book": "DraftKings",
+"close": true
 },
 "2026-12-15|MIL|DAL": {
-"at": "2026-12-14T21:56:03Z",
-"ba": 3.28,
-"bh": 1.358,
-"book": "Draft Kings"
+"at": "2026-12-15T03:34:55Z",
+"ba": 3.47,
+"bh": 1.32,
+"book": "DraftKings",
+"close": true
 },
 "2026-12-15|MIN|UTAH": {
 "at": "2026-12-14T21:56:03Z",
@@ -2639,22 +2642,37 @@
 "book": "Draft Kings"
 },
 "2026-12-15|PHI|ORL": {
-"at": "2026-12-14T21:56:03Z",
-"ba": 1.752,
-"bh": 2.12,
-"book": "Draft Kings"
+"at": "2026-12-15T03:34:55Z",
+"ba": 1.77,
+"bh": 2.09,
+"book": "DraftKings",
+"close": true
 },
 "2026-12-15|TOR|CHA": {
-"at": "2026-12-14T21:56:03Z",
-"ba": 1.909,
-"bh": 1.926,
-"book": "Draft Kings"
+"at": "2026-12-15T03:34:55Z",
+"ba": 1.95,
+"bh": 1.88,
+"book": "DraftKings",
+"close": true
 },
 "2026-12-15|WSH|BOS": {
-"at": "2026-12-14T21:56:03Z",
-"ba": 3.41,
-"bh": 1.338,
-"book": "Draft Kings"
+"at": "2026-12-15T03:34:55Z",
+"ba": 3.26,
+"bh": 1.36,
+"book": "DraftKings",
+"close": true
+},
+"2026-12-16|DEN|POR": {
+"at": "2026-12-15T03:34:55Z",
+"ba": 1.8,
+"bh": 2.06,
+"book": "DraftKings"
+},
+"2026-12-16|SA|CLE": {
+"at": "2026-12-15T03:34:55Z",
+"ba": 1.515,
+"bh": 2.62,
+"book": "DraftKings"
 }
 },
 "nhl": {
@@ -6376,16 +6394,18 @@
 "close": true
 },
 "2026-12-15|EDM|MTL": {
-"at": "2026-12-14T21:56:15Z",
-"ba": 1.952,
-"bh": 1.87,
-"book": "Draft Kings"
+"at": "2026-12-15T03:35:05Z",
+"ba": 2.0,
+"bh": 1.83,
+"book": "DraftKings",
+"close": true
 },
 "2026-12-15|FLA|PHI": {
-"at": "2026-12-14T21:56:15Z",
-"ba": 1.82,
+"at": "2026-12-15T03:35:05Z",
+"ba": 1.81,
 "bh": 2.02,
-"book": "Draft Kings"
+"book": "DraftKings",
+"close": true
 },
 "2026-12-15|UTA|COL": {
 "at": "2026-12-14T21:56:15Z",
@@ -6400,70 +6420,70 @@
 "book": "Draft Kings"
 },
 "2026-12-16|CAR|CBJ": {
-"at": "2026-12-14T21:56:15Z",
+"at": "2026-12-15T03:35:05Z",
 "ba": 1.4,
 "bh": 3.05,
-"book": "Draft Kings"
+"book": "DraftKings"
 },
 "2026-12-16|CGY|BUF": {
-"at": "2026-12-14T21:56:15Z",
-"ba": 2.3,
-"bh": 1.645,
-"book": "Draft Kings"
+"at": "2026-12-15T03:35:05Z",
+"ba": 2.36,
+"bh": 1.617,
+"book": "DraftKings"
 },
 "2026-12-16|FLA|BOS": {
-"at": "2026-12-14T21:56:15Z",
+"at": "2026-12-15T03:35:05Z",
 "ba": 2.02,
 "bh": 1.82,
-"book": "Draft Kings"
+"book": "DraftKings"
 },
 "2026-12-16|LAK|DET": {
-"at": "2026-12-14T21:56:15Z",
-"ba": 1.893,
-"bh": 1.926,
-"book": "Draft Kings"
+"at": "2026-12-15T03:35:05Z",
+"ba": 1.926,
+"bh": 1.893,
+"book": "DraftKings"
 },
 "2026-12-16|NYI|UTA": {
-"at": "2026-12-14T21:56:15Z",
+"at": "2026-12-15T03:35:05Z",
 "ba": 2.1,
 "bh": 1.769,
-"book": "Draft Kings"
+"book": "DraftKings"
 },
 "2026-12-16|NYR|NJD": {
-"at": "2026-12-14T21:56:15Z",
+"at": "2026-12-15T03:35:05Z",
 "ba": 2.8,
 "bh": 1.459,
-"book": "Draft Kings"
+"book": "DraftKings"
 },
 "2026-12-16|SEA|NSH": {
-"at": "2026-12-14T21:56:15Z",
+"at": "2026-12-15T03:35:05Z",
 "ba": 2.7,
 "bh": 1.488,
-"book": "Draft Kings"
+"book": "DraftKings"
 },
 "2026-12-16|TBL|PIT": {
-"at": "2026-12-14T21:56:15Z",
-"ba": 1.741,
-"bh": 2.14,
-"book": "Draft Kings"
+"at": "2026-12-15T03:35:05Z",
+"ba": 1.769,
+"bh": 2.1,
+"book": "DraftKings"
 },
 "2026-12-16|TOR|MIN": {
-"at": "2026-12-14T21:56:15Z",
-"ba": 2.64,
-"bh": 1.505,
-"book": "Draft Kings"
+"at": "2026-12-15T03:35:05Z",
+"ba": 2.6,
+"bh": 1.521,
+"book": "DraftKings"
 },
 "2026-12-16|WPG|STL": {
-"at": "2026-12-14T21:56:15Z",
+"at": "2026-12-15T03:35:05Z",
 "ba": 2.1,
 "bh": 1.769,
-"book": "Draft Kings"
+"book": "DraftKings"
 },
 "2026-12-16|WSH|DAL": {
-"at": "2026-12-14T21:56:15Z",
-"ba": 2.14,
-"bh": 1.741,
-"book": "Draft Kings"
+"at": "2026-12-15T03:35:05Z",
+"ba": 2.05,
+"bh": 1.8,
+"book": "DraftKings"
 }
 }
 }
