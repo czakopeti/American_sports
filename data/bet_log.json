@@ -556,6 +556,19 @@
 "rule": "W",
 "side": "h",
 "t": "2026-12-17T01:00:00Z"
+},
+"2026-12-19|GS|TOR|W": {
+"a": "GS",
+"first_at": "2026-12-18T12:24:55Z",
+"h": "TOR",
+"last_at": "2026-12-18T12:24:55Z",
+"last_price": 1.952,
+"market": "ml",
+"on": true,
+"price": 1.952,
+"rule": "W",
+"side": "a",
+"t": "2026-12-19T00:00:00Z"
 }
 },
 "nfl": {
@@ -777,8 +790,8 @@
 "a": "JAX",
 "first_at": "2026-12-15T12:25:50Z",
 "h": "HOU",
-"last_at": "2026-12-17T23:37:04Z",
-"last_price": 2.44,
+"last_at": "2026-12-18T12:24:53Z",
+"last_price": 2.41,
 "market": "ml",
 "on": true,
 "price": 1.99,
@@ -790,14 +803,27 @@
 "a": "NYJ",
 "first_at": "2026-12-14T12:20:53Z",
 "h": "ARI",
-"last_at": "2026-12-17T23:37:04Z",
-"last_price": 2.96,
+"last_at": "2026-12-18T12:24:53Z",
+"last_price": 2.94,
 "market": "ml",
 "on": true,
 "price": 2.55,
 "rule": "C",
 "side": "h",
 "t": "2026-12-20T21:05:00Z"
+},
+"2026-12-25|HOU|PHI|C": {
+"a": "HOU",
+"first_at": "2026-12-18T12:24:53Z",
+"h": "PHI",
+"last_at": "2026-12-18T12:24:53Z",
+"last_price": 3.5,
+"market": "ml",
+"on": true,
+"price": 3.5,
+"rule": "C",
+"side": "h",
+"t": "2026-12-25T01:15:00Z"
 }
 },
 "nhl": {
