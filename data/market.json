@@ -2892,10 +2892,10 @@
 "close": true
 },
 "2026-12-20|HOU|TOR": {
-"at": "2026-12-20T18:20:21Z",
-"ba": 1.33,
-"bh": 3.46,
-"book": "DraftKings"
+"at": "2026-12-20T18:56:14Z",
+"ba": 1.296,
+"bh": 3.71,
+"book": "Draft Kings"
 },
 "2026-12-20|LAL|DEN": {
 "at": "2026-12-20T12:21:08Z",
@@ -2912,58 +2912,58 @@
 "close": true
 },
 "2026-12-20|PHX|MEM": {
-"at": "2026-12-20T18:20:21Z",
+"at": "2026-12-20T18:56:14Z",
 "ba": 2.6,
 "bh": 1.524,
-"book": "DraftKings"
+"book": "Draft Kings"
 },
 "2026-12-20|SAC|MIA": {
-"at": "2026-12-20T18:20:21Z",
+"at": "2026-12-20T18:56:14Z",
 "ba": 6.04,
 "bh": 1.143,
-"book": "DraftKings"
+"book": "Draft Kings"
 },
 "2026-12-20|UTAH|CLE": {
-"at": "2026-12-20T18:20:21Z",
-"ba": 3.34,
-"bh": 1.348,
-"book": "DraftKings"
+"at": "2026-12-20T18:56:14Z",
+"ba": 3.42,
+"bh": 1.336,
+"book": "Draft Kings"
 },
 "2026-12-20|WSH|BKN": {
-"at": "2026-12-20T18:20:21Z",
-"ba": 2.14,
-"bh": 1.741,
-"book": "DraftKings"
+"at": "2026-12-20T18:56:14Z",
+"ba": 2.1,
+"bh": 1.769,
+"book": "Draft Kings"
 },
 "2026-12-21|DET|BOS": {
-"at": "2026-12-20T18:20:21Z",
-"ba": 3.69,
-"bh": 1.299,
-"book": "DraftKings"
+"at": "2026-12-20T18:56:14Z",
+"ba": 3.91,
+"bh": 1.273,
+"book": "Draft Kings"
 },
 "2026-12-21|GS|MIL": {
-"at": "2026-12-20T18:20:21Z",
+"at": "2026-12-20T18:56:14Z",
 "ba": 1.645,
 "bh": 2.31,
-"book": "DraftKings"
+"book": "Draft Kings"
 },
 "2026-12-21|IND|LAC": {
-"at": "2026-12-20T18:20:21Z",
+"at": "2026-12-20T18:56:14Z",
 "ba": 1.495,
 "bh": 2.68,
-"book": "DraftKings"
+"book": "Draft Kings"
 },
 "2026-12-21|OKC|ATL": {
-"at": "2026-12-20T18:20:21Z",
-"ba": 1.847,
-"bh": 2.0,
-"book": "DraftKings"
+"at": "2026-12-20T18:56:14Z",
+"ba": 1.877,
+"bh": 1.962,
+"book": "Draft Kings"
 },
 "2026-12-21|SA|NO": {
-"at": "2026-12-20T18:20:21Z",
+"at": "2026-12-20T18:56:14Z",
 "ba": 1.229,
 "bh": 4.4,
-"book": "DraftKings"
+"book": "Draft Kings"
 }
 },
 "nhl": {
@@ -6951,17 +6951,17 @@
 "close": true
 },
 "2026-12-20|DAL|WPG": {
-"at": "2026-12-20T18:20:24Z",
+"at": "2026-12-20T18:56:28Z",
 "ba": 1.67,
 "bh": 2.24,
-"book": "DraftKings",
+"book": "Draft Kings",
 "close": true
 },
 "2026-12-20|LAK|BUF": {
-"at": "2026-12-20T18:20:24Z",
+"at": "2026-12-20T18:56:28Z",
 "ba": 2.4,
 "bh": 1.602,
-"book": "DraftKings"
+"book": "Draft Kings"
 },
 "2026-12-20|LAK|CBJ": {
 "at": "2026-12-20T12:21:18Z",
@@ -7005,10 +7005,10 @@
 "close": true
 },
 "2026-12-20|TBL|DET": {
-"at": "2026-12-20T18:20:24Z",
+"at": "2026-12-20T18:56:28Z",
 "ba": 1.893,
 "bh": 1.926,
-"book": "DraftKings"
+"book": "Draft Kings"
 },
 "2026-12-20|TBL|TOR": {
 "at": "2026-12-20T12:21:18Z",
@@ -7018,58 +7018,58 @@
 "close": true
 },
 "2026-12-21|ANA|EDM": {
-"at": "2026-12-20T18:20:24Z",
+"at": "2026-12-20T18:56:28Z",
 "ba": 2.2,
 "bh": 1.704,
-"book": "DraftKings"
+"book": "Draft Kings"
 },
 "2026-12-21|NSH|NJD": {
-"at": "2026-12-20T18:20:24Z",
+"at": "2026-12-20T18:56:28Z",
 "ba": 2.36,
 "bh": 1.617,
-"book": "DraftKings"
+"book": "Draft Kings"
 },
 "2026-12-21|NYR|NYI": {
-"at": "2026-12-20T18:20:24Z",
+"at": "2026-12-20T18:56:28Z",
 "ba": 2.0,
 "bh": 1.833,
-"book": "DraftKings"
+"book": "Draft Kings"
 },
 "2026-12-21|SEA|COL": {
-"at": "2026-12-20T18:20:24Z",
+"at": "2026-12-20T18:56:28Z",
 "ba": 3.6,
 "bh": 1.308,
-"book": "DraftKings"
+"book": "Draft Kings"
 },
 "2026-12-21|WSH|TOR": {
-"at": "2026-12-20T18:20:24Z",
+"at": "2026-12-20T18:56:28Z",
 "ba": 1.741,
 "bh": 2.14,
-"book": "DraftKings"
+"book": "Draft Kings"
 },
 "2026-12-22|CAR|VGK": {
-"at": "2026-12-20T18:20:24Z",
+"at": "2026-12-20T18:56:28Z",
 "ba": 1.617,
 "bh": 2.36,
-"book": "DraftKings"
+"book": "Draft Kings"
 },
 "2026-12-22|CBJ|PHI": {
-"at": "2026-12-20T18:20:24Z",
+"at": "2026-12-20T18:56:28Z",
 "ba": 1.87,
 "bh": 1.952,
-"book": "DraftKings"
+"book": "Draft Kings"
 },
 "2026-12-22|STL|FLA": {
-"at": "2026-12-20T18:20:24Z",
+"at": "2026-12-20T18:56:28Z",
 "ba": 2.54,
 "bh": 1.541,
-"book": "DraftKings"
+"book": "Draft Kings"
 },
 "2026-12-22|UTA|VAN": {
-"at": "2026-12-20T18:20:24Z",
+"at": "2026-12-20T18:56:28Z",
 "ba": 1.37,
 "bh": 3.2,
-"book": "DraftKings"
+"book": "Draft Kings"
 }
 }
 }
