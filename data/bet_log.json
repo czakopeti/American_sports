@@ -1015,6 +1015,7 @@
 },
 "2026-12-27|ARI|NO|C": {
 "a": "ARI",
+"close_checked": true,
 "first_at": "2026-12-21T12:20:53Z",
 "h": "NO",
 "last_at": "2026-12-27T14:31:08Z",
@@ -1028,6 +1029,7 @@
 },
 "2026-12-27|CAR|PIT|C": {
 "a": "CAR",
+"close_checked": true,
 "first_at": "2026-12-21T12:20:53Z",
 "h": "PIT",
 "last_at": "2026-12-27T14:31:08Z",
@@ -1041,6 +1043,7 @@
 },
 "2026-12-27|CLE|BAL|C": {
 "a": "CLE",
+"close_checked": true,
 "first_at": "2026-12-21T12:20:53Z",
 "h": "BAL",
 "last_at": "2026-12-27T14:31:08Z",
@@ -1054,6 +1057,7 @@
 },
 "2026-12-27|NE|NYJ|C": {
 "a": "NE",
+"close_checked": true,
 "first_at": "2026-12-21T12:20:53Z",
 "h": "NYJ",
 "last_at": "2026-12-27T14:31:08Z",
