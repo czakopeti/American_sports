@@ -1101,8 +1101,8 @@
 "a": "LV",
 "first_at": "2026-12-27T23:49:15Z",
 "h": "ARI",
-"last_at": "2027-01-01T02:42:55Z",
-"last_price": 2.98,
+"last_at": "2027-01-01T12:21:00Z",
+"last_price": 2.92,
 "market": "ml",
 "on": true,
 "price": 3.13,
@@ -1114,7 +1114,7 @@
 "a": "NYG",
 "first_at": "2026-12-27T23:49:15Z",
 "h": "DAL",
-"last_at": "2027-01-01T02:42:55Z",
+"last_at": "2027-01-01T12:21:00Z",
 "last_price": 2.37,
 "market": "ml",
 "on": true,
@@ -1383,6 +1383,36 @@
 "side": 2,
 "t": "2026-12-13T18:10:00Z",
 "tour": "ATP"
+},
+"2027-01-02|Sramkova R.|Bronzetti L.|T": {
+"date": "2027-01-02",
+"event": "Brisbane",
+"first_at": "2027-01-01T12:21:11Z",
+"last_at": "2027-01-01T12:21:11Z",
+"last_price": 1.63,
+"on": true,
+"p1": "Sramkova R.",
+"p2": "Bronzetti L.",
+"price": 1.63,
+"rule": "T",
+"side": 1,
+"t": "2027-01-02T01:30:00Z",
+"tour": "WTA"
+},
+"2027-01-02|Zhang S.|Yaneva E.|T": {
+"date": "2027-01-02",
+"event": "Brisbane",
+"first_at": "2027-01-01T12:21:11Z",
+"last_at": "2027-01-01T12:21:11Z",
+"last_price": 2.64,
+"on": true,
+"p1": "Zhang S.",
+"p2": "Yaneva E.",
+"price": 2.64,
+"rule": "T",
+"side": 2,
+"t": "2027-01-02T03:00:00Z",
+"tour": "WTA"
 }
 }
 }
